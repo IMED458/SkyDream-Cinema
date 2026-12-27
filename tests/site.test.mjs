@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {mkdtemp,rm} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {dirname,join,normalize} from 'node:path';
 import {defaults} from '../core/defaults.js';
@@ -23,6 +24,10 @@ test('every file the pages ask for exists and is relative',()=>{
     }
   }
   assert.ok(seen.has('admin/users.js')&&seen.has('core/validate.js')&&seen.has('style.css'));
+});
+test('every browser script parses',()=>{
+  for(const f of ['app.js','view.js','icons.js','config.js','admin/dashboard.js','admin/editors.js','admin/account.js','admin/users.js','admin/pictograms.js'])
+    execFileSync(process.execPath,['--check',join(root,f)],{stdio:'pipe'});
 });
 test('starting pictures exist',()=>{
   for(const [,file] of JSON.stringify(defaults).matchAll(/"(\/assets\/[^"]+)"/g))assert.ok(existsSync(join(root,file)),file);

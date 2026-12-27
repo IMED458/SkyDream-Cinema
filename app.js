@@ -82,9 +82,18 @@ function renderHeader() {
 function artwork(f){
   // The custom typography belongs to the original artwork, not its slide number.
   const slug=["dune","avengers","hexed","bank","violent"].find(k=>(f.image||f.poster)==="/assets/"+k+".webp")||"";
-  const title=slug==="dune"?dusk:slug==="bank"?'<div class="bank-title">HOW TO<br>ROB A BANK</div>':slug==="hexed"?'<div class="hexed-title">HEXED</div>':"";
+  const title=f.slug!==slug?"":slug==="dune"?dusk:slug==="bank"?'<div class="bank-title">HOW TO<br>ROB A BANK</div>':slug==="hexed"?'<div class="hexed-title">HEXED</div>':"";
   return {slug,title};
 }
+// Pictures are never cropped. Nearly matching shapes fill the frame, all others
+// are shown whole inside it.
+function fit(img){
+  if(!img.naturalWidth||!img.clientHeight)return;
+  const difference=Math.log(img.naturalWidth/img.naturalHeight/(img.clientWidth/img.clientHeight));
+  img.style.objectFit=Math.abs(difference)<.1?"fill":"contain";
+}
+document.addEventListener("load",e=>{if(e.target.matches?.("img[data-fit]"))fit(e.target)},true);
+window.addEventListener("resize",()=>$$("img[data-fit]").forEach(fit));
 function renderHero(){
   $$(".room").forEach(img=>{if(img.getAttribute("src")!==url(settings.roomImage))img.src=url(settings.roomImage)});
   $("#home").classList.toggle("single",featured.length<2||!settings.heroMotion);
@@ -94,8 +103,8 @@ function renderHero(){
   hero.style.removeProperty("--dy");
   $(".screen").innerHTML=featured.length?featured.map((f,i)=>{
     const {slug,title}=artwork(f);
-    return `<div class="still ${slug} ${i===current?"visible":""}">
-      <img src="${esc(art(f))}" alt="" fetchpriority="${i===current?"high":"low"}" draggable="false">${title}</div>`;
+    return `<div class="still ${title?slug:""} ${i===current?"visible":""}">
+      <img class="backdrop" src="${esc(art(f))}" alt="" draggable="false"><img data-fit src="${esc(art(f))}" alt="" fetchpriority="${i===current?"high":"low"}" draggable="false">${title}</div>`;
   }).join(""):`<div class="still blank visible"><img src="${esc(url(settings.logo))}" alt=""></div>`;
   $(".hero-controls").innerHTML = featured.length>1?circle("prev","chevron-left",t("წინა ფილმი","Previous movie"),"prev")+circle("next","chevron-right",t("შემდეგი ფილმი","Next movie"),"next"):"";
   $(".hero-foot").innerHTML = `<a href="#contact" class="footlink">${icon("map-pin")}<span>${local(settings.location)}</span></a>
@@ -183,7 +192,7 @@ function renderFilms(){
   if(!gallery()){$("#films").replaceChildren();return}
   $("#films").innerHTML=`<div class="wrap section-title"><h2>${t("ფილმების აფიშა","Film gallery")}</h2>
    <div class="reel-btns">${circle("reel-prev","chevron-left",t("წინა პოსტერი","Previous poster"))}${circle("reel-next","chevron-right",t("შემდეგი პოსტერი","Next poster"))}</div></div>
-   <div class="reel"><div class="strip">${movies.map((f,i)=>btn("details-"+i,`<div class="poster"><img src="${poster(f)}" alt="" loading="lazy" draggable="false"><div class="over">${icon("calendar-days")}${t("სეანსები","Showtimes")}</div></div>
+   <div class="reel"><div class="strip">${movies.map((f,i)=>btn("details-"+i,`<div class="poster"><img data-fit src="${poster(f)}" alt="" loading="lazy" draggable="false"><div class="over">${icon("calendar-days")}${t("სეანსები","Showtimes")}</div></div>
    <strong>${local(f.name)}</strong><span>${[formats(f),duration(f),esc(f.age)].filter(Boolean).join(" · ")}</span>`,"card")).join("")}</div></div>`;
   const reel=$(".reel");
   reel.scrollLeft=reelStart;
@@ -204,7 +213,7 @@ function placeReel() {
   const box=reel.getBoundingClientRect();
   $(".reel-btns button").disabled=reel.scrollLeft<2;
   $(".reel-btns button:last-child").disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-3;
-  if(!settings.heroMotion||box.top>innerHeight+150||box.bottom< -150 || rm.matches) return;
+  if(innerWidth<=700||!settings.heroMotion||box.top>innerHeight+150||box.bottom< -150 || rm.matches) return;
   const prog=Math.max(-1,Math.min(1,(box.top+box.height*.5-innerHeight*.5)/innerHeight));
   if(!reelAdjusted && innerWidth>700){
     const travel=Math.min(innerWidth*.17,reel.scrollWidth-reel.clientWidth);
@@ -237,7 +246,7 @@ function times(f,list){
 const noShows=()=>t("სეანსები ჯერ არ გამოქვეყნებულა.","Showtimes have not been posted yet.");
 function renderTimes(){
   const list=movies.flatMap(f=>groups(f.shows.filter(s=>s.date===day&&(hallFilter<0||s.hall===halls[hallFilter]))).map(group=>`<article>
-    ${btn("details-"+f.index,`<img src="${poster(f)}" loading="lazy" alt=""><div><h3>${local(f.name)}</h3><span>${description(group[0])} · ${esc(f.age)}</span></div>`,"listing")}
+    ${btn("details-"+f.index,`<img data-fit src="${poster(f)}" loading="lazy" alt=""><div><h3>${local(f.name)}</h3><span>${description(group[0])} · ${esc(f.age)}</span></div>`,"listing")}
     ${times(f,group)}</article>`));
   const filters=halls.length>1&&shows.length? `<div class="filters">${[null,...halls].map((h,i)=>btn("filter-"+i,h?hall(h):t("ყველა","All"),"",`aria-pressed="${i-1===hallFilter}"`)).join("")}</div>`:"";
   const notice=local(settings.notice);
@@ -311,7 +320,7 @@ function details(id,choose=true){
   const batches=groups(f.shows.filter(s=>s.date===detailDay));
   const story=local(f.story);
   drawDialog("details",`<div class="detail-grid">
-    <img class="detail-poster" src="${poster(f)}" alt="">
+    <img class="detail-poster" data-fit src="${poster(f)}" alt="">
     <div class="detail-text"><h2 id="dialog-title" tabindex="-1">${local(f.name)}</h2>
     ${info(f)}${story?`<p>${story}</p>`:""}
     ${linkToTrailer(f)}</div>
@@ -348,7 +357,7 @@ function seatMap(enter=false){
         ${rows.map((num,r)=>`<div class="seat-row"><span>${r+1}</span>${Array.from({length:num},(_,c)=>seat(r,c)).join("")}<span>${r+1}</span></div>`).join("")}
       </div></div>
     </div>
-    <div class="legend">${full?sold():preview?icon("eye")+t("ხედის სანახავად დააჭირე სავარძელს","Select a seat to see the view"):`<span><i></i>${t("თავისუფალი","Available")}</span><span><i></i>${t("არჩეული","Selected")}</span>`}${blocked.size&&!full?`<span><i class="unavailable"></i>${locked()}</span>`:""}</div>
+    <div class="legend">${full?sold():preview?icon("eye")+t("ხედის სანახავად დააჭირე სავარძელს","Select a seat to see the view"):`<span><i></i>${t("თავისუფალი","Available")}</span><span><i class="chosen"></i>${t("არჩეული","Selected")}</span>`}${blocked.size&&!full?`<span><i class="unavailable"></i>${locked()}</span>`:""}</div>
     <p class="note">${tour?"":noSale()+" "}${hint()}</p>
     <div class="selection" aria-live="polite"></div>`,origin==="details");
   const viewport=$(".map-viewport");

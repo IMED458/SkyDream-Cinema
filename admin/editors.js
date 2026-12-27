@@ -134,6 +134,8 @@ function seating(item, hallControl, catalog) {
   );
   function drawRows() {
     const {rows, blocked} = layout();
+    map.style.setProperty('--cols', Math.max(1,...rows));
+    map.style.setProperty('--edge', editingHall?'72px':'24px');
     map.replaceChildren();
     if (rows.length) map.append(div('screen','ეკრანი'));
     else map.append(hint('აირჩიეთ დარბაზი.'));
@@ -323,7 +325,7 @@ export function mountEditor(container,{kind,item,catalog,upload,onSave,onCancel}
     scale.addEventListener('input',()=>{degree.value = scale.value; degree.setCustomValidity('');});
     degree.addEventListener('input',()=>scale.value = degree.value);
     section('სურათები და ვიდეო',
-      media('poster','პოსტერი · 2:3','poster'),media('image','კადრი მთავარ ეკრანზე · 16:9'),
+      media('poster','პოსტერი · 2:3','poster'),media('image','კადრი მთავარ ეკრანზე · 5:2'),
       label('ტრეილერი',trailer),group(hue,scale));
   } else if (kind === 'show') {
     const options = list => list.map(x=>[x.id, x.name[0]+(x.format?' · '+x.format:'')+(x.active?'':' (გამორთული)')]);

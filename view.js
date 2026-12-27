@@ -58,6 +58,19 @@ export function mountView(element, {rows, row, col, image, hue = 0}) {
     }
   }
   const film = new Image()
+  // The screen is 2.5:1. Other shapes are centred on it, never stretched or cropped.
+  const picture=makeCanvas()
+  picture.width=0
+  function mount(){
+    const a=film.naturalWidth,b=film.naturalHeight
+    if(!a||!b)return
+    picture.width=1500;picture.height=600
+    const c=picture.getContext('2d'),ratio=a/b/2.5
+    c.fillStyle='#050405';c.fillRect(0,0,1500,600)
+    const near=Math.abs(Math.log(ratio))<.1
+    const w=near||ratio>1?1500:1500*ratio,h=near||ratio<1?600:600/ratio
+    c.drawImage(film,(1500-w)/2,(600-h)/2,w,h)
+  }
   const offset=.86,first=5.9,rise=.20, spacing=1.42
   const roomW=max(...rows)*offset*.5+.53, roomH=6.25, roomD=first+rows.length*spacing
   const sx=roomW*.815, sy=1.24, top=sy+sx*.8
@@ -156,8 +169,8 @@ export function mountView(element, {rows, row, col, image, hue = 0}) {
     path(quad(.052));g.fillStyle='#080404';g.fill()
     path(quad(0));g.clip()
     g.fillStyle=color(70,68);g.fillRect(0,0,W,H)
-    if(film.naturalWidth){
-      const a=film.naturalWidth,b=film.naturalHeight
+    if(picture.width){
+      const a=picture.width,b=picture.height
       // Piecewise-affine projection of the film. Extend each triangle's clip
       // a fraction of a pixel to prevent seams from antialiased clip paths.
       function tri(p,q,r,u,v,du,dv){
@@ -170,7 +183,7 @@ export function mountView(element, {rows, row, col, image, hue = 0}) {
         g.save()
         path([expand(p),expand(q),expand(r)]);g.clip()
         g.setTransform(e,f,h,i,p[0]-u*e-v*h,p[1]-u*f-v*i)
-        g.drawImage(film,0,0)
+        g.drawImage(picture,0,0)
         g.restore()
       }
       const nx=5+Math.round(Math.abs(syaw)*34),ny=3+Math.round(Math.abs(sp)*15)
@@ -270,7 +283,7 @@ export function mountView(element, {rows, row, col, image, hue = 0}) {
   canvas.ondblclick=()=>{yaw=pitch=0;schedule()}
   const observer=new ResizeObserver(resize)
   observer.observe(element)
-  film.onload=schedule
+  film.onload=()=>{mount();schedule()}
   film.src=image
   resize()
   return ()=>{active=false;film.onload=null;observer.disconnect();cancelAnimationFrame(frame);canvas.remove()}

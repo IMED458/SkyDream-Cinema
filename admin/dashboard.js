@@ -204,7 +204,7 @@ function render(){
     home:dashboard,
     movies:()=>header("ფილმები",search("ფილმის ძებნა")+addButton("movie"))+'<div id="result">'+movieGrid()+'</div>',
     shows:()=>header("სეანსები",button('duplicate',makeIcon('copy')+'დღის კოპირება','outline','',!day||!showsOn(day).length)+addButton("show"))+
-      `<div class="filters">${filterDates(true)}${filterHall()}${search('ფილმის ძებნა')}</div><div id="result" class="panel">${showTable(true)}</div>`,
+      `<div class="filters">${filterDates(true)}${filterHall()}${search('ფილმის ძებნა')}</div><div id="result" class="panel sessions">${showTable(true)}</div>`,
     halls:()=>header("დარბაზები",addButton('hall'))+hallGrid(),
     settings:()=>header("საიტის მართვა",button("edit:settings",makeIcon('pencil')+'რედაქტირება','gold'))+settingsView(),
     history:()=>header("ვერსიები",button('export',makeIcon('download')+'ექსპორტი','outline')+button('import',makeIcon('upload')+'იმპორტი','outline'))+historyView(),

@@ -53,7 +53,7 @@
 .editor .ed-media {display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
 .editor .ed-frame {display:grid;place-items:center;justify-self:start;background:var(--ed-bg);border-radius:9px;border:1px solid var(--line);width:100%;aspect-ratio:16/10;overflow:hidden;position:relative}
 .editor .ed-frame[data-shape=poster] {width:76px;aspect-ratio:2/3;justify-self:center}
-.editor .ed-preview {display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.editor .ed-preview {display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .editor .ed-frame[data-shape=logo] img {object-fit:contain;padding:12px}
 .editor .ed-filebar {margin-top:8px;gap:6px 10px}
 .editor .ed-filemsg {font-size:11px;color:var(--muted);overflow-wrap:anywhere}
@@ -85,7 +85,7 @@
 }
 .editor .ed-seat {width:28px;height:29px;padding:0;display:grid;place-items:center;font-size:11px;font-weight:650;cursor:pointer;flex:none}
 .editor .ed-seat:hover:enabled {border-color:var(--gold)}
-.editor .ed-seat[aria-pressed=true],.editor .ed-legend .ed-blocked::before {background:var(--gold);border-color:var(--gold);color:#17130d}
+.editor .ed-seat[aria-pressed=true],.editor .ed-legend .ed-blocked::before {background:#a52f35;border-color:#df7072;color:#ffe3e0}
 .editor .ed-seat:disabled,.editor .ed-legend .ed-fixed::before {
   background:repeating-linear-gradient(135deg,#34353c 0 3px,#212228 3px 6px);
   color:#b3b3bd;border-color:#41414a;opacity:.85;cursor:not-allowed;
@@ -104,15 +104,19 @@
   .editor .ed-grid {grid-template-columns:minmax(0,1fr);gap:11px}
   .editor .ed-section {padding:17px 0;gap:12px}
   .editor .ed-media {grid-template-columns:83px minmax(0,1fr);gap:11px}
-  .editor .ed-frame {aspect-ratio:1}
   .editor .ed-frame[data-shape=poster] {width:70px}
   .editor .ed-input {font-size:16px}
   .editor .ed-row .ed-input {font-size:16px}
   .editor .ed-error {flex-basis:100%}
   .editor .ed-flags {gap:8px 14px}
   .editor .ed-grid .ed-toggle {min-height:32px}
-  .editor .ed-seat {width:33px;height:34px}
-  .editor .ed-pan {padding:10px}
+  .editor .ed-frame {aspect-ratio:16/10}
+  .editor .ed-pan {padding:10px 8px;container-type:inline-size}
+  .editor .ed-map {gap:7px}
+  .editor .ed-chairs {gap:3px;min-width:0}
+  .editor .ed-row {gap:4px}
+  .editor .ed-row .ed-input {width:42px;padding:4px 2px;height:36px}
+  .editor .ed-seat {width:clamp(18px,calc((100cqi - var(--edge))/var(--cols) - 3px),36px);height:36px;font-size:12px}
   .editor .ed-footer button {flex:1}
 }
 @media (prefers-reduced-motion:reduce) {
