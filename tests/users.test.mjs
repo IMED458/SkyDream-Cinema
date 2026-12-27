@@ -39,6 +39,14 @@ test('e-mail addresses are not accepted as usernames; weak passwords refused',as
   assert.equal((await call('/api/users',{username:'anna',name:'A',role:'editor',password:'short'},owner)).status,422);
   assert.equal((await call('/api/users',{username:'anna',name:'A',role:'root'},owner)).status,422);
 });
+test('six characters are enough, five or an obvious password are not',async t=>{
+  const {call,owner,login}=await setup(t);
+  const add=password=>call('/api/users',{username:'pin',name:'P',role:'editor',password},owner);
+  for(const bad of ['48205','123456','111111'])assert.equal((await add(bad)).status,422,bad);
+  assert.equal((await add('482057')).status,201);
+  assert.equal((await login('pin','482057')).status,200);
+  assert.equal((await call('/api/users',{username:'auto',name:'A',role:'editor'},owner)).password.length,6);
+});
 test('temporary password only allows choosing a new one',async t=>{
   const {call,owner}=await setup(t);
   const made=await call('/api/users',{username:'Nino',name:'Nino',role:'editor'},owner);

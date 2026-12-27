@@ -29,7 +29,7 @@ export async function request(path,body){
 const gate=document.querySelector('#gate');
 const esc=v=>String(v??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
 export const field=(name,label,{type='text',auto='off',hint='',value='',min='',required=true}={})=>`<label class="fld"><span>${label}</span><input name="${name}" type="${type}" autocomplete="${auto}" value="${esc(value)}" ${min?`minlength="${min}"`:''} ${required?'required':''} ${type==='text'?'autocapitalize="none" spellcheck="false"':''}>${hint?`<small>${hint}</small>`:''}</label>`;
-const passwords=(label='ახალი პაროლი')=>field('password',label,{type:'password',auto:'new-password',min:10,hint:'მინიმუმ 10 სიმბოლო'})+field('again','გაიმეორე პაროლი',{type:'password',auto:'new-password',min:10});
+const passwords=(label='ახალი პაროლი')=>field('password',label,{type:'password',auto:'new-password',min:6,hint:'მინიმუმ 6 სიმბოლო'})+field('again','გაიმეორე პაროლი',{type:'password',auto:'new-password',min:6});
 export function values(form){
   const data=Object.fromEntries(new FormData(form));
   if('again' in data){if(data.again!==data.password)throw Error('პაროლები არ ემთხვევა.');delete data.again}

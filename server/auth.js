@@ -51,8 +51,8 @@ function readRole(body){
   return body.role;
 }
 export function readPassword(value,username=''){
-  if(typeof value!=='string'||value.length<10||value.length>200)throw Error('პაროლი უნდა შეიცავდეს მინიმუმ 10 სიმბოლოს.');
-  if(new Set(value).size<5||(username&&value.toLowerCase().includes(username)))throw Error('პაროლი ძალიან მარტივია.');
+  if(typeof value!=='string'||value.length<6||value.length>200)throw Error('პაროლი უნდა შეიცავდეს მინიმუმ 6 სიმბოლოს.');
+  if(new Set(value).size<3||['123456','654321','123123','qwerty'].includes(value.toLowerCase())||(username&&value.toLowerCase().includes(username)))throw Error('პაროლი ძალიან მარტივია.');
   return value;
 }
 const view=u=>({id:u.id,username:u.username,name:u.name,role:u.role,active:!!u.active,mustChange:!!u.must_change,
@@ -195,7 +195,7 @@ export async function userRoutes(request,env,path,me){
   };
   if(!id){
     const names=readName(body),role=readRole(body);
-    const password=body.password?readPassword(body.password,names.username):readable(4,4);
+    const password=body.password?readPassword(body.password,names.username):readable(1,6);
     const clash=await taken(names.username);if(clash)return clash;
     const user={id:crypto.randomUUID(),...names,role,password:await hashPassword(password,env),must:1};
     await db.batch([insertUser(db,user),log(db,me.username,'მომხმარებლის დამატება',names.username)]);
@@ -219,7 +219,7 @@ export async function userRoutes(request,env,path,me){
   if(op==='password'){
     if(self)return fail('საკუთარი პაროლი შეცვალე ანგარიშის ფანჯრიდან.',409);
     if(user.deleted)return fail('ჯერ აღადგინე მომხმარებელი.',409);
-    const password=body.password?readPassword(body.password,user.username):readable(4,4);
+    const password=body.password?readPassword(body.password,user.username):readable(1,6);
     await db.batch([
       db.prepare("UPDATE users SET password=?,must_change=1,recovery='' WHERE id=?").bind(await hashPassword(password,env),id),
       endSessions(db,id),db.prepare('DELETE FROM attempts WHERE key=? OR key LIKE ?').bind('user:'+user.username,'login:'+user.username+':%'),
