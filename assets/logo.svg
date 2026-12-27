@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 73" fill="none">
+<defs>
+<radialGradient id="a"><stop stop-color="#fff"/><stop offset=".11" stop-color="#ffe4a5"/><stop offset=".32" stop-color="#efaf46" stop-opacity=".52"/><stop offset="1" stop-color="#ffb84b" stop-opacity="0"/></radialGradient>
+<linearGradient id="b"><stop stop-color="#cf9752"/><stop offset=".5" stop-color="#ffebbd"/><stop offset="1" stop-color="#e4ab51"/></linearGradient>
+</defs>
+<ellipse fill="url(#a)" cx="107" cy="12.2" rx="46" ry="12"/>
+<ellipse fill="url(#a)" cx="107" cy="12.2" rx="11" ry="10"/>
+<path d="M11 25Q107-6 203 25Q107 0 11 25Z" fill="url(#b)"/>
+<g fill="url(#b)" font-family="Arial, sans-serif" text-anchor="middle">
+<text x="107" y="48" font-size="27.5" font-weight="500" textLength="208" lengthAdjust="spacing">SKY DREAM</text>
+<text x="107" font-size="12.5" y="67" textLength="102" lengthAdjust="spacing">CINEMA</text>
+</g><path d="M5 62.5h40m124 0h40" stroke="#d9a862" stroke-width="1.15"/></svg>

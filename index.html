@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://skydream-cinema-api.eventflow-ge.workers.dev; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080706">
+  <title>Sky Dream Cinema — კინოთეატრი თელავში</title>
+  <meta name="description" content="Sky Dream Cinema, თელავი მოლი. ნახე ფილმები, სეანსების ფასები და ეკრანი შენ მიერ არჩეული ადგილიდან.">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/ka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/en.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="stage" aria-hidden="true">
+          <div class="stageLight"><img class="room" alt="" fetchpriority="high"></div>
+          <div class="screen"></div>
+          <div class="chairs"><img class="room" alt=""></div>
+        </div>
+        <div class="shade"></div>
+        <div class="hero-controls"></div>
+        <div class="hero-caption" aria-live="polite"><span class="loading">იტვირთება…</span></div>
+        <div class="hero-foot"></div>
+      </div>
+    </section>
+    <section id="films" class="block"></section>
+    <section id="times" class="block"></section>
+    <section id="halls"></section>
+  </main>
+  <footer id="contact"></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript>საიტის სანახავად ჩართე JavaScript.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

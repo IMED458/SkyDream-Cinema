@@ -1,0 +1,12 @@
+{
+  "name": "skydream-cinema-api",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": { "ALLOWED_ORIGINS": "https://imed458.github.io" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "skydream-cinema", "database_id": "eb9a0e02-d7f3-404b-ac8d-65d161757996", "migrations_dir": "server/migrations" }
+  ]
+}

@@ -1,0 +1,7 @@
+.local-data/
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+.DS_Store
+setup-code.txt

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://skydream-cinema-api.eventflow-ge.workers.dev; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<meta name="robots" content="noindex,nofollow">
+<title>Sky Dream Cinema · მართვის პანელი</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="preload" href="../assets/ka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/en.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./dashboard.css">
+<link rel="stylesheet" href="./editors.css">
+<link rel="stylesheet" href="./account.css">
+</head>
+<body>
+<div id="gate" hidden></div>
+<div class="scrim" data-cmd="menu"></div>
+<aside id="side"></aside>
+<div class="workspace"><header id="top"></header><main id="main" tabindex="-1"><div class="loading">იტვირთება…</div></main></div>
+<dialog id="modal" aria-labelledby="modal-heading"></dialog>
+<div id="feedback" role="status"></div>
+<input id="importfile" type="file" accept=".json,application/json" hidden>
+<script type="module" src="./dashboard.js"></script>
+</body>
+</html>
